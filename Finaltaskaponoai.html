@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Brew & Bloom Café — freshly brewed coffee, warm pastries and easy-going café moments.">
+<title>Brew &amp; Bloom Café — Coffee, Comfort & Good Company</title>
+<style>
+:root {
+  --brand: #a66a43;
+  --brand-dark: #593824;
+  --ink: #29231f;
+  --paper: #fbf6ef;
+  --muted: #766b62;
+  --cream: #f1e5d6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.65;
+}
+nav {
+  position: sticky; top: 0; background: rgba(255,252,247,.97);
+  border-bottom: 1px solid #e8ded3; display: flex;
+  justify-content: space-between; align-items: center;
+  padding: 14px 6%; z-index: 10; flex-wrap: wrap; gap: 8px;
+}
+.logo { font-weight: 800; font-size: 20px; color: var(--brand-dark); letter-spacing: .2px; }
+nav ul { display: flex; gap: 22px; list-style: none; flex-wrap: wrap; }
+nav a { text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 600; }
+nav a:hover { color: var(--brand); }
+.hero {
+  padding: 88px 6%; color: #fff; text-align: center;
+  background: linear-gradient(rgba(39,25,17,.55),rgba(39,25,17,.62)),
+  url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.hero h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.15; margin-bottom: 16px; animation: rise .7s ease both; }
+.hero p { max-width: 620px; margin: 0 auto 28px; font-size: 18px; animation: rise .7s ease .15s both; }
+.btn {
+  display: inline-block; background: var(--cream); color: var(--brand-dark);
+  padding: 12px 28px; border-radius: 999px; font-weight: 700;
+  text-decoration: none; transition: transform .2s, background .2s;
+}
+.btn:hover { transform: translateY(-2px); background: #fff; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+section { padding: 64px 6%; }
+h2 { font-size: 30px; margin-bottom: 8px; color: var(--brand-dark); }
+.sub { color: var(--muted); margin-bottom: 28px; }
+.about-wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center; }
+.about-photo {
+  min-height: 260px; border-radius: 18px;
+  background: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85') center/cover;
+}
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 18px; }
+.card {
+  background: #fff; border: 1px solid #eadfd4; border-radius: 16px;
+  padding: 24px; transition: transform .2s, box-shadow .2s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(55,35,20,.08); }
+.card h3 { margin-bottom: 8px; font-size: 19px; color: var(--brand-dark); }
+.card p { font-size: 14px; color: var(--muted); }
+.menu-card { padding-top: 180px; position: relative; overflow: hidden; }
+.menu-card::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 155px;
+  background-position: center; background-size: cover;
+}
+.menu-card.coffee::before { background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80'); }
+.menu-card.pastry::before { background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80'); }
+.menu-card.bites::before { background-image: url('https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=80'); }
+.quote { background: #fff; border-left: 4px solid var(--brand); padding: 20px 22px; border-radius: 8px; margin-bottom: 14px; }
+.quote b { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.contact-box { background: #fff; border: 1px solid #eadfd4; border-radius: 16px; padding: 26px; }
+.contact-box p { margin: 7px 0; }
+footer { background: var(--ink); color: #e8ded3; padding: 34px 6%; text-align: center; font-size: 13px; }
+footer a { color: #e8b98e; }
+@media(max-width:700px) {
+  nav { justify-content: center; }
+  nav ul { justify-content: center; gap: 14px; }
+  .hero { padding: 70px 6%; }
+  .about-wrap { grid-template-columns: 1fr; }
+  .about-photo { min-height: 220px; }
+  section { padding: 48px 6%; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Brew &amp; Bloom Café</div>
+  <ul>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">The Experience</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <h1>Good Coffee. Slow Moments. Happy Hearts.</h1>
+  <p>Your cosy neighbourhood café for freshly brewed coffee, buttery pastries and delicious little bites.</p>
+  <a class="btn" href="#menu">Explore Our Menu</a>
+</header>
+
+<section id="about">
+  <div class="about-wrap">
+    <div>
+      <h2>A little corner of comfort</h2>
+      <p class="sub">Made for catch-ups, quiet mornings and everything in between.</p>
+      <p>At Brew &amp; Bloom Café, we believe the best moments often begin with a good cup of coffee. Drop in for a handcrafted drink, enjoy a freshly baked treat, or settle in for a relaxed catch-up with friends. Every visit is an invitation to pause, sip and feel at home.</p>
+    </div>
+    <div class="about-photo" role="img" aria-label="A warm café counter with freshly prepared coffee"></div>
+  </div>
+</section>
+
+<section id="menu">
+  <h2>Something lovely for every mood</h2>
+  <p class="sub">A few favourites from our café menu.</p>
+  <div class="cards">
+    <div class="card menu-card coffee"><h3>Handcrafted Coffee</h3><p>From a smooth cappuccino to a bold espresso, enjoy coffee made for your kind of moment.</p></div>
+    <div class="card menu-card pastry"><h3>Freshly Baked Treats</h3><p>Flaky croissants and sweet pastries make the perfect partner to your favourite drink.</p></div>
+    <div class="card menu-card bites"><h3>Sandwiches &amp; Quick Bites</h3><p>Easy, satisfying bites for a light lunch or a tasty break during your day.</p></div>
+  </div>
+</section>
+
+<section id="reviews">
+  <h2>More than just a coffee stop</h2>
+  <p class="sub">The little details that make a café visit special.</p>
+  <div class="quote">A welcoming space to slow down, enjoy a freshly made drink and take a breather from the busy day.<b>— The Brew &amp; Bloom experience</b></div>
+  <div class="quote">A simple menu of comforting favourites, friendly service and a cosy atmosphere worth coming back to.<b>— What we aim for, every visit</b></div>
+</section>
+
+<section id="contact">
+  <h2>Come say hello</h2>
+  <p class="sub">We'd love to welcome you. Add the café's real details before publishing.</p>
+  <div class="contact-box">
+    <p><strong>Address:</strong> 123, abc street, XXX</p>
+    <p><strong>Phone:</strong> 1234567890</p>
+    <p><strong>Opening hours:</strong> 09:00 am-10:00 pm</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Brew &amp; Bloom Café · 123, abc street, XXX · 1234567890</p>
+  <p style="margin-top:8px;font-size:12px">Crafted by Dhanasri · ApnoAI Web Development Project · <a href="https://apnoai.com">apnoai.com</a></p>
+</footer>
+</body>
+</html>
